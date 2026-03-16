@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Dirección - Liderazgo, Motivación y Estilos de Gestión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-lift {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 p-8 text-white">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">
+                        <i class="fas fa-compass mr-3"></i>LA DIRECCIÓN
+                    </h1>
+                    <p class="text-indigo-100 text-lg">Liderazgo, Motivación y Estilos de Gestión</p>
+                </div>
+                <div class="flex items-center space-x-2 bg-white/20 px-4 py-2 rounded-full">
+                    <i class="fas fa-book-open"></i>
+                    <span class="text-sm font-medium">Módulo eXeLearning</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-gray-50 border-b border-gray-200">
+            <div class="flex flex-wrap justify-center md:justify-start" role="tablist">
+                <button class="tab-btn active flex-1 min-w-[150px] px-6 py-4 text-center font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-100" 
+                        onclick="switchTab(1)" id="tab1" role="tab" aria-selected="true">
+                    <i class="fas fa-gavel mr-2"></i>Autoridad y Poder
+                </button>
+                <button class="tab-btn flex-1 min-w-[150px] px-6 py-4 text-center font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-100" 
+                        onclick="switchTab(2)" id="tab2" role="tab" aria-selected="false">
+                    <i class="fas fa-balance-scale mr-2"></i>Teorías X e Y
+                </button>
+                <button class="tab-btn flex-1 min-w-[150px] px-6 py-4 text-center font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-100" 
+                        onclick="switchTab(3)" id="tab3" role="tab" aria-selected="false">
+                    <i class="fas fa-chart-bar mr-2"></i>Sistemas Likert
+                </button>
+                <button class="tab-btn flex-1 min-w-[150px] px-6 py-4 text-center font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-100" 
+                        onclick="switchTab(4)" id="tab4" role="tab" aria-selected="false">
+                    <i class="fas fa-users-cog mr-2"></i>Liderazgo Contemporáneo
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div class="p-6 md:p-8 min-h-[600px]">
+
+            <!-- Tab 1: Autoridad y Poder -->
+            <div class="tab-content active" id="content1" role="tabpanel">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-l-4 border-blue-500">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                                <i class="fas fa-crown text-blue-500 mr-2"></i>Autoridad
+                            </h2>
+                            <p class="text-gray-700 mb-4">
+                                La autoridad es el <strong>derecho formal</strong> inherente a un puesto gerencial de dar órdenes y esperar que sean obedecidas. Es legítima y está respaldada por la estructura organizacional.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Legítima</span>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Formal</span>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Jerárquica</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl border-l-4 border-purple-500">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                                <i class="fas fa-bolt text-purple-500 mr-2"></i>Poder
+                            </h2>
+                            <p class="text-gray-700 mb-4">
+                                El poder es la <strong>capacidad de influir</strong> en el comportamiento de otros. No requiere posición formal y puede fluir en cualquier dirección dentro de la organización.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium">Influencia</span>
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium">Informal</span>
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium">Personal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Tipos de Poder</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg shadow-md hover-lift cursor-pointer" onclick="showPowerInfo('legitimo')">
+                                <div class="text-3xl text-blue-500 mb-2"><i class="fas fa-id-badge"></i></div>
+                                <h4 class="font-bold text-gray-700">Legítimo</h4>
+                                <p class="text-xs text-gray-500">Deriva del puesto</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md hover-lift cursor-pointer" onclick="showPowerInfo('recompensa')">
+                                <div class="text-3xl text-green-500 mb-2"><i class="fas fa-gift"></i></div>
+                                <h4 class="font-bold text-gray-700">Recompensa</h4>
+                                <p class="text-xs text-gray-500">Capacidad de premiar</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md hover-lift cursor-pointer" onclick="showPowerInfo('coercitivo')">
+                                <div class="text-3xl text-red-500 mb-2"><i class="fas fa-gavel"></i></div>
+                                <h4 class="font-bold text-gray-700">Coercitivo</h4>
+                                <p class="text-xs text-gray-500">Capacidad de castigar</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md hover-lift cursor-pointer" onclick="showPowerInfo('experto')">
+                                <div class="text-3xl text-yellow-500 mb-2"><i class="fas fa-brain"></i></div>
+                                <h4 class="font-bold text-gray-700">Experto</h4>
+                                <p class="text-xs text-gray-500">Conocimiento especializado</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md hover-lift cursor-pointer col-span-2" onclick="showPowerInfo('referente')">
+                                <div class="text-3xl text-pink-500 mb-2"><i class="fas fa-heart"></i></div>
+                                <h4 class="font-bold text-gray-700">Referente</h4>
+                                <p class="text-xs text-gray-500">Carisma y admiración personal</p>
+                            </div>
+                        </div>
+                        <div id="power-info" class="mt-4 p-4 bg-indigo-50 rounded-lg border border-indigo-200 hidden">
+                            <p id="power-text" class="text-indigo-800 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Teorías X e Y -->
+            <div class="tab-content" id="content2" role="tabpanel">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-theater-masks text-purple-500 mr-2"></i>Teorías X e Y de Douglas McGregor
+                    </h2>
+                    <p class="text-gray-600">Dos visiones opuestas sobre la naturaleza humana en el trabajo</p>
+                </div>
+
+                <!-- Infografía Central -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg mb-6">
+                    <img src="https://via.placeholder.com/800x400/667eea/ffffff?text=Teoria+X+vs+Teoria+Y+-+Infografia+Comparativa" alt="Teoría X vs Teoría Y" class="w-full h-auto">
+                </div>
+
+                <!-- Comparación Interactiva -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-xl border-2 border-red-200 hover-lift">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">X</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-red-800">Visión Tradicional</h3>
+                                <p class="text-red-600 text-sm">Supuestos negativos</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-red-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">El empleado promedio <strong>detesta el trabajo</strong> y lo evitará</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-red-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Necesita <strong>coerción y control</strong> para alcanzar objetivos</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-red-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Prefiere <strong>ser dirigido</strong>, evita responsabilidades</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-red-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">La <strong>seguridad</strong> es su principal motivador</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border-2 border-green-200 hover-lift">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">Y</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-green-800">Visión Moderna</h3>
+                                <p class="text-green-600 text-sm">Supuestos positivos</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">El trabajo es <strong>natural</strong> como el juego o el descanso</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Existe <strong>autocontrol y autodirección</strong> si hay compromiso</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Busca <strong>responsabilidades</strong> y creatividad</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span class="text-gray-700">La <strong>autorrealización</strong> es su principal motivador</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Reflexión -->
+                <div class="mt-6 bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-500">
+                    <h4 class="font-bold text-indigo-800 mb-2"><i class="fas fa-lightbulb mr-2"></i>Reflexión</h4>
+                    <p class="text-gray-700">
+                        McGregor argumentaba que los gerentes que adoptan supuestos de la <strong>Teoría Y</strong> tienden a obtener mejores resultados porque permiten a los empleados desarrollar su potencial. ¿Qué teoría predomina en tu organización?
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tab 3: Sistemas Likert -->
+            <div class="tab-content" id="content3" role="tabpanel">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-chart-line text-blue-500 mr-2"></i>Sistemas de Gestión de Rensis Likert
+                    </h2>
+                    <p class="text-gray-600">Cuatro sistemas que varían según el grado de participación del empleado</p>
+                </div>
+
+                <!-- Barra de Progreso Visual -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>Autoritario</span>
+                        <span>Participativo</span>
+                    </div>
+                    <div class="h-4 bg-gray-200 rounded-full overflow-hidden flex">
+                        <div class="bg-red-500 w-1/4 flex items-center justify-center text-white text-xs font-bold">1</div>
+                        <div class="bg-orange-500 w-1/4 flex items-center justify-center text-white text-xs font-bold">2</div>
+                        <div class="bg-yellow-500 w-1/4 flex items-center justify-center text-white text-xs font-bold">3</div>
+                        <div class="bg-green-500 w-1/4 flex items-center justify-center text-white text-xs font-bold">4</div>
+                    </div>
+                </div>
+
+                <!-- Cards de los 4 Sistemas -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Sistema 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-500 hover-lift">
+                        <div class="bg-red-50 p-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-red-800">Sistema 1: Explotador-Autoritario</h3>
+                                <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">0-20%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fas fa-caret-right text-red-500 mr-2"></i>Decisiones centralizadas arriba</li>
+                                <li><i class="fas fa-caret-right text-red-500 mr-2"></i>Comunicación descendente</li>
+                                <li><i class="fas fa-caret-right text-red-500 mr-2"></i>Motivación por amenazas</li>
+                                <li><i class="fas fa-caret-right text-red-500 mr-2"></i>Confianza nula en subordinados</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sistema 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-orange-500 hover-lift">
+                        <div class="bg-orange-50 p-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-orange-800">Sistema 2: Benevolente-Autoritario</h3>
+                                <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm">20-40%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fas fa-caret-right text-orange-500 mr-2"></i>Decisiones principalmente arriba</li>
+                                <li><i class="fas fa-caret-right text-orange-500 mr-2"></i>Algo de comunicación ascendente</li>
+                                <li><i class="fas fa-caret-right text-orange-500 mr-2"></i>Motivación por recompensas</li>
+                                <li><i class="fas fa-caret-right text-orange-500 mr-2"></i>Confianza condescendiente</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sistema 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-yellow-500 hover-lift">
+                        <div class="bg-yellow-50 p-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-yellow-800">Sistema 3: Consultivo</h3>
+                                <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">40-60%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fas fa-caret-right text-yellow-500 mr-2"></i>Decisiones generales arriba, específicas abajo</li>
+                                <li><i class="fas fa-caret-right text-yellow-500 mr-2"></i>Comunicación bidireccional</li>
+                                <li><i class="fas fa-caret-right text-yellow-500 mr-2"></i>Motivación por recompensas y participación</li>
+                                <li><i class="fas fa-caret-right text-yellow-500 mr-2"></i>Confianza sustancial pero no completa</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sistema 4 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-green-500 hover-lift">
+                        <div class="bg-green-50 p-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-bold text-green-800">Sistema 4: Participativo-Grupal</h3>
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">60-100%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fas fa-caret-right text-green-500 mr-2"></i>Decisiones descentralizadas</li>
+                                <li><i class="fas fa-caret-right text-green-500 mr-2"></i>Comunicación en todas direcciones</li>
+                                <li><i class="fas fa-caret-right text-green-500 mr-2"></i>Motivación por participación y metas</li>
+                                <li><i class="fas fa-caret-right text-green-500 mr-2"></i>Confianza completa y mutua</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusión -->
+                <div class="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border border-green-200">
+                    <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-trophy mr-2"></i>Recomendación de Likert</h4>
+                    <p class="text-gray-700">
+                        Likert demostró que las organizaciones que operan con el <strong>Sistema 4</strong> (Participativo-Grupal) son más productivas, tienen menor rotación de personal y mayor satisfacción laboral. Sin embargo, el sistema óptimo depende del contexto organizacional.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tab 4: Liderazgo Contemporáneo -->
+            <div class="tab-content" id="content4" role="tabpanel">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-rocket text-indigo-500 mr-2"></i>Liderazgo Contemporáneo
+                    </h2>
+                    <p class="text-gray-600">Nuevos enfoques para los desafíos del siglo XXI</p>
+                </div>
+
+                <!-- Grid de Estilos -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Liderazgo Transformacional -->
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('transformacional')">
+                        <div class="text-4xl mb-4"><i class="fas fa-fire"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Transformacional</h3>
+                        <p class="text-indigo-100 text-sm mb-4">Inspira y motiva para superar intereses personales</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-transformacional" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Influencia idealizada</li>
+                                <li>• Motivación inspiracional</li>
+                                <li>• Estimulación intelectual</li>
+                                <li>• Consideración individualizada</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Liderazgo Transaccional -->
+                    <div class="bg-gradient-to-br from-blue-500 to-cyan-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('transaccional')">
+                        <div class="text-4xl mb-4"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Transaccional</h3>
+                        <p class="text-blue-100 text-sm mb-4">Intercambio de recompensas por desempeño</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-transaccional" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Recompensa contingente</li>
+                                <li>• Administración por excepción</li>
+                                <li>• Claridad en expectativas</li>
+                                <li>• Enfoque en resultados</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Liderazgo Servicial -->
+                    <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('servicial')">
+                        <div class="text-4xl mb-4"><i class="fas fa-hands-helping"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Servicial</h3>
+                        <p class="text-green-100 text-sm mb-4">Prioriza las necesidades del equipo</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-servicial" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Escucha activa</li>
+                                <li>• Empatía</li>
+                                <li>• Sanación emocional</li>
+                                <li>• Compromiso con el crecimiento</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Liderazgo Situacional -->
+                    <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('situacional')">
+                        <div class="text-4xl mb-4"><i class="fas fa-compass"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Situacional</h3>
+                        <p class="text-orange-100 text-sm mb-4">Se adapta al nivel de madurez del equipo</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-situacional" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Dirigir (baja competencia)</li>
+                                <li>• Persuadir (alguna competencia)</li>
+                                <li>• Participar (competencia media)</li>
+                                <li>• Delegar (alta competencia)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Liderazgo Auténtico -->
+                    <div class="bg-gradient-to-br from-pink-500 to-rose-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('autentico')">
+                        <div class="text-4xl mb-4"><i class="fas fa-fingerprint"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Auténtico</h3>
+                        <p class="text-pink-100 text-sm mb-4">Basado en transparencia y valores éticos</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-autentico" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Autoconocimiento</li>
+                                <li>• Transparencia</li>
+                                <li>• Ética consistente</li>
+                                <li>• Procesamiento balanceado</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Liderazgo Ágil -->
+                    <div class="bg-gradient-to-br from-yellow-500 to-amber-600 text-white p-6 rounded-xl shadow-lg hover-lift cursor-pointer" onclick="toggleDetail('agil')">
+                        <div class="text-4xl mb-4"><i class="fas fa-bolt"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Ágil</h3>
+                        <p class="text-yellow-100 text-sm mb-4">Adaptabilidad en entornos cambiantes</p>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Ver más <i class="fas fa-arrow-down ml-1"></i></span>
+                        <div id="detail-agil" class="hidden mt-4 pt-4 border-t border-white/20 text-sm">
+                            <ul class="space-y-2">
+                                <li>• Iteración rápida</li>
+                                <li>• Feedback continuo</li>
+                                <li>• Equipos auto-organizados</li>
+                                <li>• Mentalidad de crecimiento</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparativa Final -->
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 text-center">
+                        <i class="fas fa-scale-balanced text-indigo-500 mr-2"></i>Liderazgo Tradicional vs. Contemporáneo
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-indigo-100">
+                                    <th class="p-3 text-left text-indigo-800 font-semibold">Aspecto</th>
+                                    <th class="p-3 text-left text-indigo-800 font-semibold">Tradicional</th>
+                                    <th class="p-3 text-left text-indigo-800 font-semibold">Contemporáneo</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="p-3 font-medium text-gray-700">Fuente de poder</td>
+                                    <td class="p-3 text-gray-600">Posición formal</td>
+                                    <td class="p-3 text-gray-600">Influencia personal</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-gray-700">Comunicación</td>
+                                    <td class="p-3 text-gray-600">Unidireccional</td>
+                                    <td class="p-3 text-gray-600">Multidireccional</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-gray-700">Toma de decisiones</td>
+                                    <td class="p-3 text-gray-600">Centralizada</td>
+                                    <td class="p-3 text-gray-600">Colaborativa</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-gray-700">Enfoque</td>
+                                    <td class="p-3 text-gray-600">Tareas y control</td>
+                                    <td class="p-3 text-gray-600">Personas y desarrollo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-100 px-6 py-4 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-graduation-cap mr-2"></i>Planeación Táctica y Operacional: Plan de Acción
+                </div>
+                <div class="flex space-x-4">
+                    <button class="text-gray-400 hover:text-indigo-500 transition-colors" onclick="switchTab(1)">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <span class="text-gray-400">Navegación</span>
+                    <button class="text-gray-400 hover:text-indigo-500 transition-colors" onclick="nextTab()">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 1;
+        const totalTabs = 4;
+
+        function switchTab(tabNum) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            document.getElementById('tab' + tabNum).classList.add('active');
+            document.getElementById('tab' + tabNum).setAttribute('aria-selected', 'true');
+            document.getElementById('content' + tabNum).classList.add('active');
+            
+            currentTab = tabNum;
+        }
+
+        function nextTab() {
+            let next = currentTab + 1;
+            if (next > totalTabs) next = 1;
+            switchTab(next);
+        }
+
+        function showPowerInfo(type) {
+            const infoDiv = document.getElementById('power-info');
+            const textDiv = document.getElementById('power-text');
+            
+            const info = {
+                'legitimo': 'Poder Legítimo: Se basa en la posición formal dentro de la jerarquía organizacional. Los subordinados obedecen porque aceptan la legitimidad del puesto.',
+                'recompensa': 'Poder de Recompensa: Capacidad de distribuir recompensas que otros consideran valiosas (aumentos, promociones, reconocimiento).',
+                'coercitivo': 'Poder Coercitivo: Basado en el miedo. Depende de la capacidad de imponer castigos o consecuencias negativas.',
+                'experto': 'Poder Experto: Deriva del conocimiento, habilidades o experiencia especializada que otros necesitan.',
+                'referente': 'Poder Referente: Basado en la identificación, admiración y carisma personal. Los seguidores quieren ser como el líder.'
+            };
+            
+            textDiv.textContent = info[type];
+            infoDiv.classList.remove('hidden');
+        }
+
+        function toggleDetail(id) {
+            const detail = document.getElementById('detail-' + id);
+            detail.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
+
